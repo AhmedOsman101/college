@@ -1,5 +1,5 @@
-const int trigPin = 9;
-const int echoPin = 10;
+const int trigPin = 11;
+const int echoPin = 12;
 const int ledPin = 13;
 const float thresholdCm = 5.0;
 
@@ -11,6 +11,7 @@ void setup() {
 }
 
 float readDistanceCm() {
+  // reset the sensor then read value
   digitalWrite(trigPin, LOW);
   delayMicroseconds(2);
   digitalWrite(trigPin, HIGH);
@@ -22,20 +23,19 @@ float readDistanceCm() {
     return -1; // no echo received
   }
   return duration * 0.0343 / 2;
-}
+}23
 
 void loop() {
   float distance = readDistanceCm();
 
   if (distance > 0 && distance <= thresholdCm) {
     digitalWrite(ledPin, HIGH);
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
   } else {
     digitalWrite(ledPin, LOW);
   }
-
-  Serial.print("Distance: ");
-  Serial.print(distance);
-  Serial.println(" cm");
 
   delay(60);
 }

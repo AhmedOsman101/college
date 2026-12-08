@@ -2,19 +2,17 @@
 //
 // Wiring:
 // Segments A-G -> Arduino digital pins 2-8 (each via 330 ohm resistor)
-// DP (decimal) -> pin 9 (unused but configured as output)
 // Button       -> pin 10 and GND (uses the internal pull-up resistor)
 //
 // Behavior: each button press advances the display by one digit, 0-9, then wraps to 0.
 
-#define SEG_A  2
-#define SEG_B  3
-#define SEG_C  4
-#define SEG_D  5
-#define SEG_E  6
-#define SEG_F  7
-#define SEG_G  8
-#define SEG_DP 9
+const int SEG_A = 2;
+const int SEG_B = 3;
+const int SEG_C = 4;
+const int SEG_D = 5;
+const int SEG_E = 6;
+const int SEG_F = 7;
+const int SEG_G = 8;
 
 // Bit positions:  6 5 4 3 2 1 0
 // Segment names:  G F E D C B A
@@ -53,7 +51,6 @@ void setup() {
   for (int i = 0; i < 7; i++) {
     pinMode(SEG_PINS[i], OUTPUT);
   }
-  pinMode(SEG_DP, OUTPUT);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
   Serial.begin(9600);
   printNumber(currentDigit);

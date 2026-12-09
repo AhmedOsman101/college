@@ -4,7 +4,9 @@
 #include <string.h>
 #include <stdbool.h>
 
-#define STR_MAX 99
+#define __STR__(x) #x
+#define STR(x) __STR__(x)
+#define WORD_MAX 99
 
 typedef enum {
   INT_T,
@@ -21,51 +23,47 @@ typedef struct {
   } value;
 } Token;
 
-Type detectType(char *str) {
+Type detectType(const char *str) {
   int dots = 0;
   int len = strlen(str);
+  if (len == 0) return WORD_T;
+
   for (int i = 0; i < len; i++) {
     if (isdigit((unsigned char)str[i])) continue;
-    // a float is digits '.' digits, with exactly one dot
-    if (str[i] == '.' && dots == 0 && i > 0 && i < len - 1 &&
-        isdigit((unsigned char)str[i - 1]) && isdigit((unsigned char)str[i + 1])) {
+    if (str[i] == '.' && dots == 0 && i > 0 && i < len - 1) {
       dots++;
       continue;
     }
     return WORD_T;
   }
-
-  return dots == 0 ? INT_T : FLOAT_T;
+  return dots ? FLOAT_T : INT_T;
 }
 
-char *strrev(char *str) {
-  int len = strlen(str);
-  for (int i = 0, j = len - 1; i < j; i++, j--) {
-    char tmp = str[i];
-    str[i] = str[j];
-    str[j] = tmp;
-  }
-  return str;
+/* Requirement 5: Recursive, no loops, no allocation */
+void reversePrint(const char *s) {
+  if (*s == '\0') return;
+  reversePrint(s + 1);
+  putchar(*s);
 }
 
-void analyze(Token *arr, int n, int *sumInt, float *sumFloat) {
-  char *longest = NULL;
+void analyze(Token *arr, int n, int *sumInt, double *sumFloat) {
+  char longest[WORD_MAX + 1] = {0};
   int longestLen = 0;
   for (int i = 0; i < n; i++) {
     switch (arr[i].type) {
-      case INT_T: {
-          (*sumInt)++;
-          break;
-        }
-      case FLOAT_T: {
-          (*sumFloat)++;
-          break;
-        }
+      case INT_T:
+        (*sumInt) += arr[i].value.i;
+        break;
+
+      case FLOAT_T:
+        (*sumFloat) += arr[i].value.d;
+        break;
+
       case WORD_T: {
           int len = strlen(arr[i].value.s);
           if (len > longestLen) {
             longestLen = len;
-            longest = arr[i].value.s;
+            strcpy(longest, arr[i].value.s);
           }
           break;
         }
@@ -74,46 +72,79 @@ void analyze(Token *arr, int n, int *sumInt, float *sumFloat) {
 
   printf("Sum of ints: %d\n", *sumInt);
   printf("Sum of floats: %.2f\n", *sumFloat);
-  if (longest == NULL) printf("No words\n");
+  if (longestLen == 0) printf("No words\n");
   else {
     printf("Longest word: %s\n", longest);
-    printf("Reversed: %s\n", strrev(longest));
+    printf("Reversed: ");
+    reversePrint(longest);
+    printf("\n");
   }
 }
 
-int main(int argc, char **argv) {
-  int len;
-  while (scanf("%d", &len) == 1) {
-    int sumInt = 0;
-    float sumFloat = 0;
-    char (*arr)[STR_MAX] = malloc(len * sizeof *arr);
-    Token *tokens = malloc(len * sizeof *tokens);
+int main() {
+  int len, sumInt = 0;
+  double sumFloat = 0;
 
-    if (arr == NULL || tokens == NULL) return 1;
-    for (int i = 0; i < len; i++) {
-      if (scanf("%99s", arr[i]) != 1) return 1;
-      Type type = detectType(arr[i]);
-      switch (type) {
-        case INT_T: {
-            tokens[i].type = INT_T;
-            tokens[i].value.i = atoi(arr[i]);
-            break;
-          }
-        case FLOAT_T: {
-            tokens[i].type = FLOAT_T;
-            tokens[i].value.d = atof(arr[i]);
-            break;
-          }
-        case WORD_T: {
-            tokens[i].type = WORD_T;
-            tokens[i].value.s = arr[i];
-            break;
-          }
-      }
-    }
-    analyze(tokens, len, &sumInt, &sumFloat);
-    free(arr);
-    free(tokens);
+  if (scanf("%d", &len) != 1 || len <= 0) {
+    fprintf(stderr, "bad count\n");
+    return 1;
   }
+
+  Token *tokens = calloc(len, sizeof(Token));
+  if (!tokens) {
+    perror("alloc");
+    return 1;
+  }
+
+  for (int i = 0; i < len; i++) {
+    char buf[WORD_MAX + 1];
+
+    if (scanf("%" STR(WORD_MAX) "s", buf) != 1) {
+      // cleanup if input fails
+      for (int j = 0; j < i; j++) {
+        if (tokens[j].type == WORD_T) free(tokens[j].value.s);
+      }
+      free(tokens);
+      return 1;
+    }
+
+    Type type = detectType(buf);
+    switch (type) {
+      case INT_T:
+        tokens[i].type = INT_T;
+        tokens[i].value.i = atoi(buf);
+        break;
+
+      case FLOAT_T:
+        tokens[i].type = FLOAT_T;
+        tokens[i].value.d = atof(buf);
+        break;
+
+      case WORD_T:
+        tokens[i].type = WORD_T;
+        tokens[i].value.s = malloc(strlen(buf) + 1);
+        if (!tokens[i].value.s) {
+          perror("alloc");
+          /* Cleanup previously allocated words if malloc fails */
+          for (int j = 0; j < i; j++) {
+            if (tokens[j].type == WORD_T) free(tokens[j].value.s);
+          }
+          free(tokens);
+          return 1;
+        }
+        strcpy(tokens[i].value.s, buf);
+        break;
+    }
+  }
+
+  analyze(tokens, len, &sumInt, &sumFloat);
+
+  // cleanup
+  for (int i = 0; i < len; i++) {
+    if (tokens[i].type == WORD_T) free(tokens[i].value.s);
+  }
+  free(tokens);
+
   return 0;
 }
+

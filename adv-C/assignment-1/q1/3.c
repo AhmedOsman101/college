@@ -46,8 +46,8 @@ int main(int argc, char **argv) {
 
   printRow(file, width, 0, &totalStars);
   fprintf(file, "totalStars = %d\n", totalStars);
-
   printf("[Task 1.3] Wrote to pattern.txt\n");
+
   if (fclose(file) != 0) {
     perror("fclose");
     return 1;

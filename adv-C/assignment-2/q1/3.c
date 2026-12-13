@@ -3,15 +3,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/*
-**********
- ********
-  ******
-   ****
-    **
-     *
-*/
-
 void str_repeat(FILE* file, const char *s, int n) {
   for (int i = 0; i < n; i++) {
     fputs(s, file);

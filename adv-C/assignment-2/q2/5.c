@@ -62,16 +62,9 @@ void addRecord() {
     return;
   }
 
+  // only store when data is valid
   records[count++] = s;
   printf("Record added.\n");
-}
-
-void viewRecords() {
-  if (count == 0) {
-    printf("No records.\n");
-    return;
-  }
-  for (int i = 0; i < count; i++) printRecord(&records[i]);
 }
 
 void modifyRecord() {
@@ -98,8 +91,17 @@ void modifyRecord() {
     return;
   }
 
+  // only modify when data is valid
   records[idx] = s;
   printf("Record modified.\n");
+}
+
+void viewRecords() {
+  if (count == 0) {
+    printf("No records.\n");
+    return;
+  }
+  for (int i = 0; i < count; i++) printRecord(&records[i]);
 }
 
 void viewPayments() {

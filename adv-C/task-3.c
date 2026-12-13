@@ -95,7 +95,7 @@ typedef enum { MON, TUE, WED, THU, FRI, SAT, SUN } Day;
 
 char *nextDay(Day day) {
   switch (day) {
-    case MON: return "SUN";
+    case MON: return "TUE";
     case TUE: return "WED";
     case WED: return "THU";
     case THU: return "FRI";
@@ -159,7 +159,7 @@ void readVariant(VariableData *data) {
       scanf("%f", &data->value.y);
       break;
     case CHAR:
-      scanf("%1s", &data->value.z);
+      scanf(" %c", &data->value.z);
       break;
     default:
       fprintf(stderr, "Invalid type\n");

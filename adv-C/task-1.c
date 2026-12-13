@@ -10,15 +10,18 @@ double celsius2Fahrenheit(double c) {
 }
 
 bool isPrime(int x) {
-  for (int i = 2; i < x / 2; i++) {
-    if (i == x) continue;
+  if (x < 2) return false; // 0, 1 and negatives are not prime
+
+  // loop only up to sqrt(x)
+  for (int i = 2; i * i <= x; i++) {
     if (x % i == 0) return false;
   }
   return true;
 }
 
 char toUpper(char c) {
-  return c + 32;
+  if (c >= 'a' && c <= 'z') return c - 32;   // 'a' -> 'A'
+  return c;
 }
 
 /** Takes an integer number and print its binary representation in reverse order */

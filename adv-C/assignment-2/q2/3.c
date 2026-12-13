@@ -1,53 +1,65 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
-#define __STR__(x) #x
-#define STR(x) __STR__(x)
-
-int onesComplement(char *str) {
+void onesComplement(char *str, char *out) {
   int len = strlen(str);
-  char buf[len + 1];
   for (int i = 0; i < len; i++) {
-    buf[i] = str[i] == '0' ? '1' : '0';
+    out[i] = str[i] == '0' ? '1' : '0';
   }
-  buf[len] = '\0';
-  return atoi(str);
+  out[len] = '\0';
 }
 
-int twosComplement(int num) {
-  char bin[65];
-  sprintf(bin, "%d", num);
-  int len = strlen(bin);
+void twosComplement(const char *ones, char *out) {
+  int len = strlen(ones);
+  int carry = 1;
 
   // add 1
-  int carry = 1;
-  for (int i = len - 1; i >= 0; i--) {
-    if (bin[i] == '0') {
-      bin[i] = '1';
+  strcpy(out, ones);
+  for (int i = len - 1; i >= 0 && carry; i--) {
+    // 1 + 1 = 10: keep 0, carry 1
+    if (out[i] == '1') out[i] = '0';
+    else {
+      out[i] = '1'; // 0 + 1 = 1: carry stops
       carry = 0;
-    } else {
-      bin[i] = '0';  // '1' + 1 = 0, carry stays
     }
   }
+}
 
-  return atoi(bin);
+int isValidBinary(const char *str) {
+  if (*str == '\0') return 0;
+  for (int i = 0; str[i]; i++) {
+    if (str[i] != '0' && str[i] != '1') return 0;
+  }
+  return 1;
 }
 
 int main(int argc, char **argv) {
-  int len;
-  if (argc == 2) {
-    char *buf = argv[1];
-    len = strlen(buf);
-  } else {
-    printf("Enter the number of bits: ");
-    if (scanf("%d", &len) != 1 || len <= 0 || len > 64) return 1;
-    getchar(); // clear the newline
+  char input[65];
 
-    char buf[len + 1];
+  if (argc == 2) {
+    if (strlen(argv[1]) >= sizeof(input)) {
+      printf("Number too long (max 64 bits)\n");
+      return 1;
+    }
+
+    strcpy(input, argv[1]);
+  } else {
     printf("Enter the binary number: ");
-    fgets(buf, sizeof(buf), stdin);
+    scanf("%64s", input);
   }
 
-  int ones, twos;
+  if (!isValidBinary(input)) {
+    printf("Not a binary number\n");
+    return 1;
+  }
+
+  char ones[65], twos[65];
+  onesComplement(input, ones);
+  twosComplement(ones, twos);
+
+  printf("Binary:           %s\n", input);
+  printf("One's complement: %s\n", ones);
+  printf("Two's complement: %s\n", twos);
+
+  return 0;
 }

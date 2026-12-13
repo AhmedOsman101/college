@@ -36,6 +36,8 @@ void printRow(FILE* file, int width, int depth, int *totalStars) {
 
 int main(int argc, char **argv) {
   int rows = argc == 2 ? atoi(argv[1]) : 6;
+  if (rows <= 0) rows = 6;
+
   int width = (rows - 1) * 2, totalStars = 0;
 
   FILE *file = fopen("pattern.txt", "w");

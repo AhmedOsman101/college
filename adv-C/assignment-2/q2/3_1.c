@@ -1,40 +1,36 @@
 #include <stdio.h>
-#include <string.h>
-
-int main(void) {
-  int n;
-  printf("Enter the number of bits: ");
-  if (scanf("%d", &n) != 1 || n <= 0 || n > 64) return 1;
-
-  char binary[n + 1], onesComplement[n + 1], twosComplement[n + 1];
-  int carry = 1;
-
+int main() {
+  int n; // variable declaration
+  printf("Enter the number of bits do you want to enter: ");
+  scanf("%d", &n);
+  char binary[n + 1]; // binary array declaration;
+  char onesComplement[n + 1]; // onesComplement array declaration
+  char twosComplement[n + 1]; // twosComplement array declaration
+  int carry = 1; // variable initialization
   printf("Enter the binary number: ");
-  /* Bound the input to n chars to prevent buffer overflow */
-  char fmt[10];
-  sprintf(fmt, "%%%ds", n);
-  if (scanf(fmt, binary) != 1 || strlen(binary) != (size_t)n) {
-    printf("Error: expected exactly %d bits.\n", n);
-    return 1;
-  }
+  scanf("%s", binary);
+  printf("%s\n", binary);
 
   /* 1s complement: flip bits */
   for (int i = 0; i < n; i++) {
     onesComplement[i] = (binary[i] == '0') ? '1' : '0';
   }
   onesComplement[n] = '\0';
+  printf("The one's complement of the binary number is: %s\n", onesComplement);
 
-  /* 2s complement: ones + 1 (using the carry variable) */
+
+  // Finding twosComplement in C
   for (int i = n - 1; i >= 0; i--) {
-    if (carry) {
-      twosComplement[i] = (onesComplement[i] == '1') ? '0' : '1';
-      if (onesComplement[i] == '0') carry = 0;
+    if (onesComplement[i] == '1' && carry == 1) {
+      twosComplement[i] = '0';
+    } else if (onesComplement[i] == '0' && carry == 1) {
+      twosComplement[i] = '1';
+      carry = 0;
     } else {
       twosComplement[i] = onesComplement[i];
     }
   }
   twosComplement[n] = '\0';
-
-  printf("Original:  %s\n1s comp:   %s\n2s comp:   %s\n", binary, onesComplement, twosComplement);
+  printf("The two's complement of the binary number is: %s\n", twosComplement);
   return 0;
 }

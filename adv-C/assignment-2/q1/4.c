@@ -1,21 +1,29 @@
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdbool.h>
 
 void count(FILE* file, int *words, int *chars) {
-  // start from -1 to skip the \0 NUL terminator from the count
-  *words = 0, *chars = -1;
-  char current;
+  *words = 0, *chars = 0;
+  int current;
+  bool inWord = false;
 
-  do {
-    current = getc(file);
-    if (current == ' ' || current == '\n') *words += 1;
-    else *chars += 1;
-  } while (current != EOF);
+  while ((current = getc(file)) != EOF) {
+    if (current == ' ' || current == '\n' || current == '\t') {
+      inWord = false; // a separator ends the current word
+    } else {
+      *chars += 1;
+      // first character after a separator
+      if (!inWord) {
+        *words += 1;
+        inWord = true;
+      }
+    }
+  }
 }
 
 int main() {
-  FILE *file = fopen("pattern.txt", "w");
+  FILE *file = fopen("test.txt", "r");
   if (!file) {
     fprintf(stderr, "fopen: %s\n", strerror(errno));
     return 1;

@@ -9,7 +9,6 @@ int main() {
   int carry = 1; // variable initialization
   printf("Enter the binary number: ");
   scanf("%s", binary);
-  printf("%s\n", binary);
 
   /* 1s complement: flip bits */
   for (int i = 0; i < n; i++) {

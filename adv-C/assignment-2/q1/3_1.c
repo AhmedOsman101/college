@@ -34,7 +34,7 @@ int main() {
   }
 
   printRow(file, width, 0, &totalStars);
-  fprintf(file, "totalStars = %d\n", totalStars);
+  printf("totalStars = %d\n", totalStars);
 
   fclose(file);
   return 0;

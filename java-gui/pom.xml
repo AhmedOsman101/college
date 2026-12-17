@@ -31,6 +31,9 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>smartpaint.Main</mainClass>
+                    <options>
+                        <option>-Dprism.order=sw</option>
+                    </options>
                 </configuration>
             </plugin>
             <plugin>

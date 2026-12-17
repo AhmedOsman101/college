@@ -1,6 +1,6 @@
 # SmartPaint test plan (criterion 1.9 / D4)
 
-**How to use:** rows marked **AUTO** are run by `smartpaint.tests.LogicTests` (12 of 12 passed on 2026-12-17; T13 is added in Task 4).
+**How to use:** rows marked **AUTO** are run by `smartpaint.tests.LogicTests` (14 of 14 passed on 2026-12-17, including T13).
 Rows marked **UI** must be done by you in the running window: fill in "Actual", tick Pass/Fail and paste a screenshot.
 The assignment asks for a screenshot for every row — the screenshot column is empty for you to fill.
 

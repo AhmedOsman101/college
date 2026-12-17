@@ -5,7 +5,7 @@ public enum Tool {
   DRAW("Draw", "Drag on the canvas to draw the chosen shape"),
   SELECT("Select", "Click a shape to select it"),
   MOVE("Move", "Drag the selected shape"),
-  RESIZE("Resize", "Click: scale the selected shape by the factor in the box"),
+  RESIZE("Resize", "Click: apply the factor box once; drag or scroll to resize"),
   RECOLOR("Recolor", "Click: apply the fill and outline colours to the selected shape");
 
   private final String label;

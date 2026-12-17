@@ -19,6 +19,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
@@ -41,6 +42,8 @@ public class SmartPaintApp extends Application {
 
   private static final double CANVAS_WIDTH = 1150;
   private static final double CANVAS_HEIGHT = 560;
+  private static final double RESIZE_MIN_DRAG_DISTANCE = 10.0;
+  private static final double SCROLL_RESIZE_FACTOR = 1.1;
 
   private final Drawing drawing = new Drawing();
   private final EnumMap<Tool, ToggleButton> toolButtons = new EnumMap<>(Tool.class);
@@ -61,6 +64,11 @@ public class SmartPaintApp extends Application {
   private double lastX;
   private double lastY;
 
+  private double resizeAnchorX;
+  private double resizeAnchorY;
+  private double resizeLastDistance;
+  private boolean resizeDragged;
+
   @Override
   public void start(Stage primaryStage) {
     this.stage = primaryStage;
@@ -78,6 +86,7 @@ public class SmartPaintApp extends Application {
     canvas.setOnMousePressed(this::handlePressed);
     canvas.setOnMouseDragged(this::handleDragged);
     canvas.setOnMouseReleased(this::handleReleased);
+    canvas.setOnScroll(this::handleScrolled);
 
     showInfo("Ready. Pick a shape, then drag on the canvas to draw it.");
     redraw();
@@ -168,6 +177,7 @@ public class SmartPaintApp extends Application {
       startY = y;
       lastX = x;
       lastY = y;
+      resizeDragged = false;
 
       switch (currentTool) {
         case DRAW -> {
@@ -187,8 +197,17 @@ public class SmartPaintApp extends Application {
             showInfo("Moving: " + selected);
           }
         case RESIZE -> {
-            selectIfHit(x, y);
-            applyResize();
+            Shape hit = drawing.findShapeAt(x, y);
+            if (hit != null) {
+              drawing.select(hit);
+            }
+            Shape selected = drawing.getSelected(); // throws if nothing is selected
+            resizeAnchorX = selected.getX();
+            resizeAnchorY = selected.getY();
+            resizeLastDistance = Math.max(
+                Math.hypot(x - resizeAnchorX, y - resizeAnchorY),
+                RESIZE_MIN_DRAG_DISTANCE);
+            showInfo("Resizing: " + selected + ". Drag or scroll to resize, or click to use the factor.");
           }
         case RECOLOR -> {
             selectIfHit(x, y);
@@ -228,12 +247,28 @@ public class SmartPaintApp extends Application {
             // SELECT only changes the selection on press; dragging must not move the shape.
           }
         case MOVE -> moveSelected(x - lastX, y - lastY);
+        case RESIZE -> {
+            if (Math.hypot(x - startX, y - startY) >= 2.0) {
+              Resizable target = drawing.getSelected(); // throws if nothing is selected
+              resizeDragged = true;
+              double distance = Math.hypot(x - resizeAnchorX, y - resizeAnchorY);
+              double factor = distance / resizeLastDistance;
+              factor = Math.max(Shape.MIN_FACTOR, Math.min(Shape.MAX_FACTOR, factor));
+              if (factor != 1.0) {
+                target.resize(factor);
+                showInfo("Resized by drag: " + target);
+              }
+              resizeLastDistance = Math.max(distance, RESIZE_MIN_DRAG_DISTANCE);
+            }
+          }
           default -> {
-            // RESIZE and RECOLOR act on a click only
+            // RECOLOR acts on a click only
           }
       }
       lastX = x;
       lastY = y;
+    } catch (InvalidShapeException ex) {
+      showError(ex.getMessage());
     } catch (ShapeNotSelectedException ex) {
       showError(ex.getMessage());
     } catch (RuntimeException ex) {
@@ -258,13 +293,38 @@ public class SmartPaintApp extends Application {
           drawing.select(preview);
           showInfo("Added: " + preview);
         }
+      } else if (currentTool == Tool.RESIZE && !resizeDragged) {
+        applyResize();
       }
     } catch (InvalidShapeException ex) {
-      showError(ex.getMessage() + " Drag to draw a shape.");
+      showError(ex.getMessage() + (currentTool == Tool.DRAW ? " Drag to draw a shape." : ""));
+    } catch (ShapeNotSelectedException ex) {
+      showError(ex.getMessage());
     } catch (RuntimeException ex) {
       showError("Something went wrong: " + ex.getMessage());
     } finally {
       preview = null;
+      resetCursorAndRedraw();
+    }
+  }
+
+  private void handleScrolled(ScrollEvent e) {
+    try {
+      if (currentTool != Tool.RESIZE || e.getDeltaY() == 0) {
+        return;
+      }
+      Resizable target = drawing.getSelected(); // throws if nothing is selected
+      double factor = e.getDeltaY() > 0 ? SCROLL_RESIZE_FACTOR : 1.0 / SCROLL_RESIZE_FACTOR;
+      target.resize(factor);
+      showInfo((factor > 1.0 ? "Enlarged: " : "Shrunk: ") + target);
+      e.consume();
+    } catch (InvalidShapeException ex) {
+      showError(ex.getMessage());
+    } catch (ShapeNotSelectedException ex) {
+      showError(ex.getMessage());
+    } catch (RuntimeException ex) {
+      showError("Something went wrong: " + ex.getMessage());
+    } finally {
       resetCursorAndRedraw();
     }
   }

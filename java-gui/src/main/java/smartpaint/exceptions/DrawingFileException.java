@@ -7,11 +7,11 @@ package smartpaint.exceptions;
  */
 public class DrawingFileException extends Exception {
 
-    public DrawingFileException(String message) {
-        super(message);
-    }
+  public DrawingFileException(String message) {
+    super(message);
+  }
 
-    public DrawingFileException(String message, Throwable cause) {
-        super(message, cause);
-    }
+  public DrawingFileException(String message, Throwable cause) {
+    super(message, cause);
+  }
 }

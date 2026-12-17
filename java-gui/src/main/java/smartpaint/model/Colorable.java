@@ -4,7 +4,7 @@ import javafx.scene.paint.Color;
 
 /** Anything that has a fill colour and an outline colour. */
 public interface Colorable {
-    void setFill(Color color);
+  void setFill(Color color);
 
-    void setStroke(Color color);
+  void setStroke(Color color);
 }

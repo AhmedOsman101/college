@@ -8,7 +8,7 @@ import smartpaint.ui.SmartPaintApp;
  * which avoids the "JavaFX runtime components are missing" error in many IDEs.
  */
 public class Main {
-    public static void main(String[] args) {
-        Application.launch(SmartPaintApp.class, args);
-    }
+  public static void main(String[] args) {
+    Application.launch(SmartPaintApp.class, args);
+  }
 }

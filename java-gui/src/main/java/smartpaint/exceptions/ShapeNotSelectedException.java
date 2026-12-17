@@ -8,11 +8,11 @@ package smartpaint.exceptions;
  */
 public class ShapeNotSelectedException extends RuntimeException {
 
-    public ShapeNotSelectedException() {
-        super("No shape is selected. Click a shape with the Select tool first.");
-    }
+  public ShapeNotSelectedException() {
+    super("No shape is selected. Click a shape with the Select tool first.");
+  }
 
-    public ShapeNotSelectedException(String message) {
-        super(message);
-    }
+  public ShapeNotSelectedException(String message) {
+    super(message);
+  }
 }

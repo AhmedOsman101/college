@@ -110,13 +110,7 @@ public class SmartPaintApp extends Application {
     for (ShapeType type : ShapeType.values()) {
       ToggleButton button = new ToggleButton(type.getLabel());
       button.setToggleGroup(shapeGroup);
-      button.setOnAction(e -> {
-        button.setSelected(true);
-        currentType = type;
-        currentTool = Tool.DRAW;
-        toolButtons.get(Tool.DRAW).setSelected(true);
-        showInfo("Drawing " + type.getLabel() + ": drag on the canvas.");
-      });
+      button.setOnAction(e -> handleShapeButton(type));
       if (type == currentType) {
         button.setSelected(true);
       }
@@ -130,11 +124,7 @@ public class SmartPaintApp extends Application {
     for (Tool tool : Tool.values()) {
       ToggleButton button = new ToggleButton(tool.getLabel());
       button.setToggleGroup(toolGroup);
-      button.setOnAction(e -> {
-        button.setSelected(true);
-        currentTool = tool;
-        showInfo(tool.getLabel() + ": " + tool.getHint());
-      });
+      button.setOnAction(e -> handleToolButton(tool));
       toolButtons.put(tool, button);
       toolbar.getChildren().add(button);
     }
@@ -353,6 +343,30 @@ public class SmartPaintApp extends Application {
       showInfo("Deleted: " + removed);
     } catch (ShapeNotSelectedException ex) {
       showError(ex.getMessage());
+    } catch (RuntimeException ex) {
+      showError("Something went wrong: " + ex.getMessage());
+    } finally {
+      resetCursorAndRedraw();
+    }
+  }
+
+  private void handleShapeButton(ShapeType type) {
+    try {
+      currentType = type;
+      currentTool = Tool.DRAW;
+      toolButtons.get(Tool.DRAW).setSelected(true);
+      showInfo("Drawing " + type.getLabel() + ": drag on the canvas.");
+    } catch (RuntimeException ex) {
+      showError("Something went wrong: " + ex.getMessage());
+    } finally {
+      resetCursorAndRedraw();
+    }
+  }
+
+  private void handleToolButton(Tool tool) {
+    try {
+      currentTool = tool;
+      showInfo(tool.getLabel() + ": " + tool.getHint());
     } catch (RuntimeException ex) {
       showError("Something went wrong: " + ex.getMessage());
     } finally {

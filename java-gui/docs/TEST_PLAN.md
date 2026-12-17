@@ -7,8 +7,8 @@ The assignment asks for a screenshot for every row — the screenshot column is 
 Run the automated tests:
 
 ```bash
-mask test
-# or: mvn -o exec:java -Dexec.mainClass=smartpaint.tests.LogicTests
+mvn -o exec:java -Dexec.mainClass=smartpaint.tests.LogicTests
+# or: mask test
 ```
 
 ## Normal cases

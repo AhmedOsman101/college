@@ -42,8 +42,8 @@ These five inputs are not covered by the existing 12 automated tests but are lik
 
 **Files:**
 
-- Modify: `.tmp/pom.xml` (plugins block, around L26–37)
-- Modify: `.tmp/docs/TEST_PLAN.md` (run command near L9)
+- Modify: `pom.xml` (plugins block, around L26–37)
+- Modify: `docs/TEST_PLAN.md` (run command near L9)
 
 **Interfaces:**
 
@@ -53,20 +53,20 @@ These five inputs are not covered by the existing 12 automated tests but are lik
 - [ ] **Step 1: Record the baseline** — run the documented command as-is:
 
 ```bash
-cd /home/othman/work/college/java-gui/.tmp
+cd /home/othman/work/college/java-gui
 mvn -o exec:java -Dexec.mainClass=smartpaint.tests.LogicTests
 ```
 
 Expected: PASS — **12 passed / 0 failed** (verified in this environment on 2026-12-17). `exec:3.6.3` is resolved from local `~/.m2` even though the POM does not declare it; warnings about missing install/deploy plugins are harmless.
 
-- [ ] **Step 2: Pin the plugin** in `.tmp/pom.xml`: add `org.codehaus.mojo:exec-maven-plugin:3.6.3` to `<plugins>` (version already in local `~/.m2`). No configuration is needed; `-Dexec.mainClass` selects the class. Do not change any other plugin.
+- [ ] **Step 2: Pin the plugin** in `pom.xml`: add `org.codehaus.mojo:exec-maven-plugin:3.6.3` to `<plugins>` (version already in local `~/.m2`). No configuration is needed; `-Dexec.mainClass` selects the class. Do not change any other plugin.
 
 - [ ] **Step 3: Run tests again**
 
 Run: `mvn -o exec:java -Dexec.mainClass=smartpaint.tests.LogicTests`
 Expected: PASS — still 12/0, no plugin-prefix warning for `exec`.
 
-- [ ] **Step 4: Update `.tmp/docs/TEST_PLAN.md`** to use this exact command so the documented way to run tests matches the POM.
+- [ ] **Step 4: Update `docs/TEST_PLAN.md`** to use this exact command so the documented way to run tests matches the POM.
 
 - [ ] **Step 5: Commit** `pom.xml` and `TEST_PLAN.md`.
 
@@ -76,8 +76,8 @@ Expected: PASS — still 12/0, no plugin-prefix warning for `exec`.
 
 **Files:**
 
-- Modify: `.tmp/src/main/java/smartpaint/ui/SmartPaintApp.java:248-264` (`handleReleased`), and `172-178` / `221-224` only if needed
-- Modify: `.tmp/docs/TEST_PLAN.md` (add rows N1, N1b)
+- Modify: `src/main/java/smartpaint/ui/SmartPaintApp.java:248-264` (`handleReleased`), and `172-178` / `221-224` only if needed
+- Modify: `docs/TEST_PLAN.md` (add rows N1, N1b)
 
 **Interfaces:**
 
@@ -98,7 +98,7 @@ Expected: FAIL — status says "Drag to draw a shape.", no shape appears (audit 
 
 - [ ] **Step 4: Run both cases again** — expected: N1 and N1b PASS, and a normal long drag still draws to the dragged bounds.
 
-- [ ] **Step 5: Capture screenshots** for N1 and N1b into `.tmp/docs/screenshots/` and link them from `TEST_PLAN.md`.
+- [ ] **Step 5: Capture screenshots** for N1 and N1b into `docs/screenshots/` and link them from `TEST_PLAN.md`.
 
 - [ ] **Step 6: Commit**.
 
@@ -108,7 +108,7 @@ Expected: FAIL — status says "Drag to draw a shape.", no shape appears (audit 
 
 **Files:**
 
-- Modify: `.tmp/src/main/java/smartpaint/ui/SmartPaintApp.java:104-110` (shape buttons) and `124-128` (tool buttons)
+- Modify: `src/main/java/smartpaint/ui/SmartPaintApp.java:104-110` (shape buttons) and `124-128` (tool buttons)
 
 **Interfaces:**
 
@@ -133,9 +133,9 @@ Expected: no crash, status message in each case, cursor reset and redraw after e
 
 **Files:**
 
-- Modify: `.tmp/src/main/java/smartpaint/model/Shape.java:221-226` (`fmt`), `158-169` (`toFileLine`)
-- Modify: `.tmp/src/main/java/smartpaint/io/DrawingFileManager.java:98-124` if parsing assumes two decimals
-- Test: `.tmp/src/main/java/smartpaint/tests/LogicTests.java`
+- Modify: `src/main/java/smartpaint/model/Shape.java:221-226` (`fmt`), `158-169` (`toFileLine`)
+- Modify: `src/main/java/smartpaint/io/DrawingFileManager.java:98-124` if parsing assumes two decimals
+- Test: `src/main/java/smartpaint/tests/LogicTests.java`
 
 **Interfaces:**
 
@@ -180,8 +180,8 @@ Expected: PASS — all previous tests plus T13; a file written by the app can be
 
 **Files:**
 
-- Modify: `.tmp/docs/TEST_PLAN.md` (UI rows' Actual / Pass-Fail / Screenshot; evaluation paragraph at L39–45)
-- Create/copy: `.tmp/docs/REPORT.md` from `docs/REPORT.md`, then fill sections 1–9
+- Modify: `docs/TEST_PLAN.md` (UI rows' Actual / Pass-Fail / Screenshot; evaluation paragraph at L39–45)
+- Modify: `docs/REPORT.md` (fill sections 1–9)
 
 **Interfaces:**
 
@@ -192,9 +192,9 @@ Expected: PASS — all previous tests plus T13; a file written by the app can be
 
 - [ ] **Step 2: Write the evaluation paragraph in your own words** — replace the prompt at L39–45 with real text covering graceful failure, `finally` cursor reset/redraw, try-with-resources vs `finally`, and known limits.
 
-- [ ] **Step 3: Copy `docs/REPORT.md` into `.tmp/docs/REPORT.md`** and fill each criterion section with snippets, explanations and screenshot links. Keep one section per criterion in the examiner's order.
+- [ ] **Step 3: Fill `docs/REPORT.md`** with snippets, explanations and screenshot links. Keep one section per criterion in the examiner's order.
 
-- [ ] **Step 4: Check the count** — `grep -c '^| [NE][0-9]' .tmp/docs/TEST_PLAN.md` must be ≥8 and error rows ≥4; verify no placeholder text remains.
+- [ ] **Step 4: Check the count** — `grep -c '^| [NE][0-9]' docs/TEST_PLAN.md` must be ≥8 and error rows ≥4; verify no placeholder text remains.
 
 - [ ] **Step 5: Commit**.
 
@@ -204,15 +204,15 @@ Expected: PASS — all previous tests plus T13; a file written by the app can be
 
 **Files:**
 
-- Modify: `.tmp/pom.xml` only if JDK 21 consistency is chosen (`<release>21</release>`)
+- Modify: `pom.xml` only if JDK 21 consistency is chosen (`<release>21</release>`)
 - Create: `SmartPaint.zip` at `java-gui/`
 
 **Interfaces:**
 
-- Consumes: fixed project in `.tmp`, `docs/SPEC.md`, `docs/REPORT.md`, `Task2_Answers.pdf` (study aid only).
+- Consumes: fixed project in `java-gui`, `docs/SPEC.md`, `docs/REPORT.md`, `Task2_Answers.pdf` (study aid only).
 - Produces: zipped project that compiles/runs; handwritten Task 2 in the official PDF.
 
-- [ ] **Step 1: Compile** — `cd .tmp && mvn -o compile`
+- [ ] **Step 1: Compile** — `cd /home/othman/work/college/java-gui && mvn -o compile`
 Expected: BUILD SUCCESS. (Do not use `clean`; see Global Constraints.)
 
 - [ ] **Step 2: Run automated tests** — `mvn -o exec:java -Dexec.mainClass=smartpaint.tests.LogicTests`
@@ -228,7 +228,7 @@ Expected: no crash, status messages correct, selection and colours preserved.
 - [ ] **Step 6: Create the zip excluding build output**:
 
 ```bash
-cd /home/othman/work/college/java-gui/.tmp
+cd /home/othman/work/college/java-gui
 zip -r ../SmartPaint.zip . -x 'target/*'
 ```
 

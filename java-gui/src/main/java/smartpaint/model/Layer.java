@@ -11,47 +11,47 @@ import java.util.List;
  */
 public class Layer<T extends Shape> implements Iterable<T> {
 
-    private final String name;
-    private final ArrayList<T> items = new ArrayList<>();
+  private final String name;
+  private final ArrayList<T> items = new ArrayList<>();
 
-    public Layer(String name) {
-        this.name = name;
-    }
+  public Layer(String name) {
+    this.name = name;
+  }
 
-    public void add(T item) {
-        if (item == null) {
-            throw new IllegalArgumentException("Cannot add an empty shape to layer " + name);
-        }
-        items.add(item);
+  public void add(T item) {
+    if (item == null) {
+      throw new IllegalArgumentException("Cannot add an empty shape to layer " + name);
     }
+    items.add(item);
+  }
 
-    public T get(int index) {
-        return items.get(index);
-    }
+  public T get(int index) {
+    return items.get(index);
+  }
 
-    public List<T> getAll() {
-        return Collections.unmodifiableList(items);
-    }
+  public List<T> getAll() {
+    return Collections.unmodifiableList(items);
+  }
 
-    public int size() {
-        return items.size();
-    }
+  public int size() {
+    return items.size();
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    /** Sum of the areas of all shapes in this layer. */
-    public double totalArea() {
-        double sum = 0;
-        for (T item : items) {
-            sum += item.area();
-        }
-        return sum;
+  /** Sum of the areas of all shapes in this layer. */
+  public double totalArea() {
+    double sum = 0;
+    for (T item : items) {
+      sum += item.area();
     }
+    return sum;
+  }
 
-    @Override
-    public Iterator<T> iterator() {
-        return items.iterator();
-    }
+  @Override
+  public Iterator<T> iterator() {
+    return items.iterator();
+  }
 }

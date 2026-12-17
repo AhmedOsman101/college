@@ -29,7 +29,7 @@ Start class: `smartpaint.Main`.
 ## How to use
 
 1. Click a shape button (Circle, Rectangle, ...), then **drag** on the canvas. The Fill / Outline colour pickers are used for new shapes.
-2. **Select** - click a shape (dashed blue outline). **Move** - drag it. **Resize** - type a factor (0.1 - 10) and click the canvas (or press Enter in the box). **Recolor** - pick colours, click the shape.
+2. **Select** - click a shape (dashed blue outline); dragging does not move it. **Move** - drag the selected shape. **Resize** - type a factor (0.1 - 10; default 1.0), press Enter to confirm it, then click the shape/canvas to apply it once (factors below 1 shrink). **Recolor** - pick colours, click the shape.
 3. **Delete** removes the selected shape. **Save** / **Open** use a text file, e.g. `CIRCLE;120;80;40;#FF0000;#000000;2`.
 4. Errors appear in red in the status bar at the bottom; the program keeps running.
 

@@ -36,6 +36,7 @@ public class LogicTests {
     t3Move();
     t4ResizeAndRecolor();
     t5SaveOpenRoundTrip();
+    t13TinyRoundTrip();
     t6GenericLayerAndTextLabel();
     e1ZeroSizeShape();
     e2ResizeFactorOutOfRange();
@@ -111,6 +112,23 @@ public class LogicTests {
     }
     Files.deleteIfExists(file);
     report("T5 save then open gives identical shapes", ok, back.shapes().size() + " shapes, first line: " + d.getShapes().get(0).toFileLine());
+  }
+
+  static void t13TinyRoundTrip() throws Exception {
+    Shape tiny = ShapeType.CIRCLE.create(100, 100);
+    for (int i = 0; i < 4; i++) tiny.resize(0.1);
+    String line = tiny.toFileLine();
+    report("T13 precision", line.contains("0.004"), "line: " + line);
+    Drawing d = new Drawing();
+    d.add(tiny);
+    Path f = Files.createTempFile("sp-tiny", ".txt");
+    DrawingFileManager.save(d, f);
+    LoadResult back = DrawingFileManager.open(f);
+    double r = ((CircleShape) back.shapes().get(0)).getRadius();
+    report("T13 round trip",
+           back.problems().isEmpty() && back.shapes().size() == 1 && Math.abs(r - 0.004) < 1e-9,
+           "radius after reload: " + r + ", problems: " + back.problems());
+    Files.deleteIfExists(f);
   }
 
   static void t6GenericLayerAndTextLabel() throws Exception {

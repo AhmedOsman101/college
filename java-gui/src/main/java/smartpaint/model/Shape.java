@@ -219,10 +219,7 @@ public abstract class Shape implements Movable, Resizable, Colorable, Selectable
   }
 
   private static String fmt(double v) {
-    if (v == Math.rint(v) && Math.abs(v) < 1e15) {
-      return Long.toString((long) v);
-    }
-    return String.format(Locale.ROOT, "%.2f", v);
+    return Double.toString(v);
   }
 
   private static String toHex(Color c) {

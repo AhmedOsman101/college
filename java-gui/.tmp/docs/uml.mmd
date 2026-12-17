@@ -1,0 +1,133 @@
+classDiagram
+direction TB
+
+class Movable {
+  <<interface>>
+  +moveBy(dx, dy)
+}
+class Resizable {
+  <<interface>>
+  +resize(factor) throws InvalidShapeException
+}
+class Colorable {
+  <<interface>>
+  +setFill(Color)
+  +setStroke(Color)
+}
+class Selectable {
+  <<interface>>
+  +setSelected(boolean)
+  +isSelected() boolean
+}
+
+class Shape {
+  <<abstract>>
+  #int id
+  #double x
+  #double y
+  #Color fillColor
+  #Color strokeColor
+  #double strokeWidth
+  #boolean selected
+  +moveBy(dx, dy)
+  +setFill(Color)
+  +setStroke(Color)
+  +toString() String
+  +toFileLine() String
+  +draw(GraphicsContext)*
+  +contains(px, py)*
+  +resize(factor)*
+  +area()*
+  +getType()*
+}
+class CircleShape
+class RectangleShape
+class LineShape
+class TriangleShape
+class EllipseShape {
+  5th shape
+}
+class TextLabel
+class Layer~T extends Shape~ {
+  +add(T)
+  +get(int) T
+  +totalArea() double
+}
+class Drawing {
+  -ArrayList~Shape~ shapes
+  +add(Shape)
+  +remove(Shape)
+  +clear()
+  +getSelected() Shape
+  +findShapeAt(x, y) Shape
+}
+class ShapeType {
+  <<enum>>
+  CIRCLE
+  RECTANGLE
+  LINE
+  TRIANGLE
+  ELLIPSE
+  -String label
+  +create(x, y) Shape
+}
+class Tool {
+  <<enum>>
+  DRAW
+  SELECT
+  MOVE
+  RESIZE
+  RECOLOR
+}
+class DrawingFileManager {
+  +save(Drawing, Path)
+  +open(Path) LoadResult
+}
+class SmartPaintApp
+
+class Throwable
+class Exception
+class RuntimeException
+class InvalidShapeException {
+  checked
+}
+class DrawingFileException {
+  checked
+  +DrawingFileException(msg, cause)
+}
+class ShapeNotSelectedException {
+  unchecked
+}
+
+Movable <|.. Shape
+Resizable <|.. Shape
+Colorable <|.. Shape
+Selectable <|.. Shape
+Movable <|.. TextLabel
+Colorable <|.. TextLabel
+
+Shape <|-- CircleShape
+Shape <|-- RectangleShape
+Shape <|-- LineShape
+Shape <|-- TriangleShape
+Shape <|-- EllipseShape
+
+Drawing o-- "0..*" Shape
+Layer o-- "0..*" Shape
+Drawing ..> Layer : layerOf()
+Shape ..> ShapeType : getType()
+ShapeType ..> Shape : create()
+SmartPaintApp --> Drawing
+SmartPaintApp ..> Tool
+SmartPaintApp ..> ShapeType
+SmartPaintApp ..> DrawingFileManager
+DrawingFileManager ..> Drawing
+
+Exception <|-- InvalidShapeException
+Exception <|-- DrawingFileException
+RuntimeException <|-- ShapeNotSelectedException
+Throwable <|-- Exception
+Exception <|-- RuntimeException
+Shape ..> InvalidShapeException : throws
+Drawing ..> ShapeNotSelectedException : throws
+DrawingFileManager ..> DrawingFileException : throws

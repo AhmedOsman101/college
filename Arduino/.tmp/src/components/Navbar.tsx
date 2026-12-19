@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type PageKey = "roadmap" | "components" | "diagrams" | "algorithm" | "code" | "power";
+export type PageKey = "roadmap" | "components" | "diagrams" | "algorithm" | "code" | "power" | "maze";
 
 type Link = { label: string; href: string; key?: PageKey };
 
@@ -11,6 +11,8 @@ const LINKS: Link[] = [
   { label: "Algorithm", href: "#/algorithm", key: "algorithm" },
   { label: "Code line by line", href: "#/code", key: "code" },
   { label: "Power research", href: "#/power", key: "power" },
+  { label: "Maze layout", href: "#/maze", key: "maze" },
+  { label: "Build spec", href: "../../docs/Maze_Layout.md" },
   { label: "Kit docs", href: "../../docs/KIT-COMPONENTS.md" },
   { label: "UNO setup", href: "../../docs/ARDUINO-UNO-SETUP.md" },
   { label: "Spec v1", href: "../../docs/Maze_Robot_Component-v1.md" },

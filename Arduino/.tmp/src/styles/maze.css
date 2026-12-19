@@ -1,0 +1,51 @@
+.maze{
+  --bg:#0b1118; --card:#121b26; --stage:#0d1620; --line:#263345;
+  --ink:#e6edf3; --muted:#9aa9b8; --teal:#2dd4bf; --amber:#fbbf24;
+  --red:#f87171; --green:#34d399; --blue:#60a5fa; --navy:#0c1a26;
+}
+*{box-sizing:border-box}
+.maze{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.maze nav{background:var(--navy);display:flex;flex-wrap:wrap;gap:4px;align-items:center;
+  padding:10px 24px;position:sticky;top:0;z-index:9}
+.maze nav .brand{font-weight:700;margin-right:18px;color:#fff}
+.maze nav a{color:#b9c7d6;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:14px}
+.maze nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.maze nav a.active{background:#0f766e;color:#fff}
+.maze .wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+.maze header.hero{background:linear-gradient(135deg,#10202e,#134e4a);color:#fff;
+  border-radius:14px;padding:24px 28px;margin-bottom:18px}
+.maze header.hero h1{margin:0 0 6px;font-size:27px}
+.maze header.hero p{margin:0;color:#bcd5d2;max-width:900px}
+.maze header.hero code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;font-size:13px}
+.maze .steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
+.maze .step3{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+  border-radius:9px;padding:10px 12px;font-size:13px}
+.maze .step3 b{display:block;font-size:16px;color:#99f6e4}
+.maze section{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin-bottom:16px}
+.maze h2{margin:0 0 10px;font-size:19px;color:var(--ink)}
+.maze h2 small{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.maze .stagebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.maze .stagebar .title{font-size:17px;font-weight:700;color:var(--teal)}
+.maze .counter{font-size:13px;color:var(--muted)}
+.maze svg{display:block;width:100%;height:auto;max-width:100%;background:var(--stage);border-radius:9px}
+.maze .controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.maze button{background:#1c2b3a;color:var(--ink);border:1px solid var(--line);border-radius:8px;
+  padding:8px 14px;font:inherit;cursor:pointer}
+.maze button:hover{background:#25394d;border-color:#3b5870}
+.maze button.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.maze button.primary:hover{background:#0e8f8f}
+.maze .toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.maze .toggle input{accent-color:var(--amber)}
+.maze .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.maze table{width:100%;border-collapse:collapse;font-size:14px}
+.maze td{padding:7px 4px;border-bottom:1px dashed var(--line)}
+.maze td:last-child{text-align:right;font-weight:700;color:#99f6e4}
+.maze p{margin:0 0 10px}
+.maze .note{font-size:13px;color:var(--muted)}
+.maze .rule{background:#1a2735;border:1px solid var(--line);border-left:4px solid var(--amber);
+  border-radius:0 8px 8px 0;padding:10px 12px;margin-top:10px}
+.maze code{background:#1f2b39;padding:1px 5px;border-radius:4px;font-size:13px}
+.maze footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.maze footer a{color:#5eead4}

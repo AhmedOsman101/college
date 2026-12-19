@@ -5,6 +5,7 @@ import { Diagrams } from "./pages/Diagrams";
 import { Algorithm } from "./pages/Algorithm";
 import { CodeVisualizer } from "./pages/CodeVisualizer";
 import { PowerResearch } from "./pages/PowerResearch";
+import { MazeLayout } from "./pages/MazeLayout";
 import type { PageKey } from "./components/Navbar";
 import "./index.css";
 
@@ -15,6 +16,7 @@ const PAGES: Record<PageKey, ComponentType> = {
   algorithm: Algorithm,
   code: CodeVisualizer,
   power: PowerResearch,
+  maze: MazeLayout,
 };
 
 function pageFromHash(): PageKey {

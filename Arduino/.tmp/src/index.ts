@@ -1,4 +1,5 @@
 import { serve } from "bun";
+import os from "node:os";
 import path from "node:path";
 import index from "./index.html";
 
@@ -17,7 +18,13 @@ function repoFile(pathname: string): Response | null {
 const serveRepo = (req: Request) =>
   repoFile(new URL(req.url).pathname) ?? new Response("Not found", { status: 404 });
 
+// Dev binds every interface so a phone/tablet on the same Wi-Fi can open the
+// app at http://<LAN-IP>:8000. Production stays on localhost only.
+const hostname = process.env.NODE_ENV === "production" ? "localhost" : "0.0.0.0";
+
 const server = serve({
+  hostname,
+  port: process.env.PORT ? Number(process.env.PORT) : 8000,
   routes: {
     "/docs/*": serveRepo,
     "/assignment-2/*": serveRepo,
@@ -43,3 +50,15 @@ const server = serve({
 });
 
 console.log(`🚀 Server running at ${server.url}`);
+
+if (hostname === "0.0.0.0") {
+  const addresses: string[] = [];
+  for (const nets of Object.values(os.networkInterfaces())) {
+    for (const net of nets ?? []) {
+      if (!net.internal && (net.family === "IPv4" || String(net.family) === "4")) {
+        addresses.push(`http://${net.address}:${server.port}`);
+      }
+    }
+  }
+  console.log(`📱 LAN: ${addresses.join("  ") || "no external interface found"}`);
+}

@@ -171,6 +171,14 @@ export function CodeVisualizer() {
             blank lines, constants, helpers, decisions and the PID math all get a note.
           </p>
           <p>
+            <b>Version note:</b> the source walked through below is the previous version of the
+            sketch, kept so the line-by-line notes stay attached to the lines they explain. The
+            current hardened sketch (front-wall confirmation while stopped, single-wall following
+            past openings, creep speed while passing a left opening, junction count 12) lives at{" "}
+            <a href="../../assignment-2/assignment-2.ino">assignment-2/assignment-2.ino</a> — same
+            SENSE → DECIDE → STEER → MOVE shape, different constants and decision details.
+          </p>
+          <p>
             <b>How to use this page:</b> pick a scenario in <i>Step through one loop</i> and press
             <i>Next</i>. Then scroll to <i>The full source</i> and click a line to see what it does.
             Up/Down arrow keys move through the source.
@@ -339,6 +347,11 @@ export function CodeVisualizer() {
 
         <section className="block">
           <h2>2. Step through one loop</h2>
+          <p>
+            These scenarios trace the <b>previous</b> sketch version (see the version note at the
+            top of this page) — kept for contrast: compare how it decides with one ping against the
+            current sketch's stop-and-confirm and single-wall rules.
+          </p>
           <div className="panel">
             <div className="toolbar">
               {SCENARIOS.map((sc, i) => (

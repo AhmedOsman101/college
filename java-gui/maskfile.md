@@ -9,8 +9,6 @@ set -e
 cd "$MASKFILE_DIR"
 mvn -B dependency:go-offline
 mvn -B compile
-mvn -B org.codehaus.mojo:exec-maven-plugin:3.6.3:help
-mvn -B org.openjfx:javafx-maven-plugin:0.0.8:help
 ```
 
 ## build

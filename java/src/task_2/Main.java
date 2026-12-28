@@ -1,10 +1,15 @@
 package task_2;
 
+import java.io.PrintStream;
 import java.util.Scanner;
 
 public class Main {
-  private static Scanner scanner = new Scanner(System.in);
-  private static Bank bank = new Bank();
+  // `static final` defines a constant value
+  static final Scanner stdin = new Scanner(System.in);
+  static final PrintStream stdout = System.out;
+  static final PrintStream stderr = System.err;
+
+  static Bank bank = new Bank();
 
   public static void main(String[] args) {
     int choice;
@@ -41,35 +46,35 @@ public class Main {
           bank.displayAllCustomers();
           break;
         case 0:
-          System.out.println("Exiting Bank Management System. Goodbye!");
+          stdout.println("Exiting Bank Management System. Goodbye!");
           break;
         default:
-          System.out.println("Invalid choice. Please select a valid option.");
+          stdout.println("Invalid choice. Please select a valid option.");
       }
     } while (choice != 0);
 
-    scanner.close();
+    stdin.close();
   }
 
-  private static void printMenu() {
-    System.out.println("\n=== Advanced Bank Management System ===");
-    System.out.println("1. Create New Customer");
-    System.out.println("2. Create Bank Account");
-    System.out.println("3. Deposit Money");
-    System.out.println("4. Withdraw Money");
-    System.out.println("5. Transfer Money");
-    System.out.println("6. Search Account & Display Details");
-    System.out.println("7. Display Transaction History");
-    System.out.println("8. Display Customer Information");
-    System.out.println("9. Display All Customers");
-    System.out.println("0. Exit");
+  static void printMenu() {
+    stdout.println("\n=== Advanced Bank Management System ===");
+    stdout.println("1. Create New Customer");
+    stdout.println("2. Create Bank Account");
+    stdout.println("3. Deposit Money");
+    stdout.println("4. Withdraw Money");
+    stdout.println("5. Transfer Money");
+    stdout.println("6. Search Account & Display Details");
+    stdout.println("7. Display Transaction History");
+    stdout.println("8. Display Customer Information");
+    stdout.println("9. Display All Customers");
+    stdout.println("0. Exit");
   }
 
-  private static void createCustomer() {
-    System.out.println("\n-- Create New Customer --");
+  static void createCustomer() {
+    stdout.println("\n-- Create New Customer --");
     String id = readNonEmptyString("Enter Customer ID: ");
     if (bank.findCustomerById(id) != null) {
-      System.out.println("A customer with this ID already exists.");
+      stdout.println("A customer with this ID already exists.");
       return;
     }
     String name = readNonEmptyString("Enter Customer Name: ");
@@ -77,31 +82,31 @@ public class Main {
 
     Customer customer = new Customer(id, name, phone);
     bank.addCustomer(customer);
-    System.out.println("Customer created successfully.");
+    stdout.println("Customer created successfully.");
   }
 
-  private static void createAccount() {
-    System.out.println("\n-- Create Bank Account --");
+  static void createAccount() {
+    stdout.println("\n-- Create Bank Account --");
     String customerId = readNonEmptyString("Enter Customer ID: ");
     Customer owner = bank.findCustomerById(customerId);
     if (owner == null) {
-      System.out.println("Customer not found. Create the customer first.");
+      stdout.println("Customer not found. Create the customer first.");
       return;
     }
 
     String accNumber = readNonEmptyString("Enter Account Number: ");
     if (bank.findAccountByNumber(accNumber) != null) {
-      System.out.println("An account with this number already exists.");
+      stdout.println("An account with this number already exists.");
       return;
     }
 
-    System.out.println("Select Account Type:");
-    System.out.println("1. Savings Account");
-    System.out.println("2. Current Account");
+    stdout.println("Select Account Type:");
+    stdout.println("1. Savings Account");
+    stdout.println("2. Current Account");
     int typeChoice = readInt("Enter choice (1 or 2): ");
 
     if (typeChoice != 1 && typeChoice != 2) {
-      System.out.println("Invalid account type selected.");
+      stdout.println("Invalid account type selected.");
       return;
     }
 
@@ -117,146 +122,146 @@ public class Main {
     }
 
     bank.addAccount(account);
-    System.out.println(account.getAccountType() + " created successfully.");
+    stdout.println(account.getAccountType() + " created successfully.");
   }
 
-  private static void depositMoney() {
-    System.out.println("\n-- Deposit Money --");
+  static void depositMoney() {
+    stdout.println("\n-- Deposit Money --");
     String accNumber = readNonEmptyString("Enter Account Number: ");
     BankAccount account = bank.findAccountByNumber(accNumber);
     if (account == null) {
-      System.out.println("Account not found.");
+      stdout.println("Account not found.");
       return;
     }
 
     double amount = readPositiveDouble("Enter amount to deposit: ");
     if (account.deposit(amount)) {
-      System.out.printf("Deposit successful. New balance: %.2f%n", account.getBalance());
+      stdout.printf("Deposit successful. New balance: %.2f%n", account.getBalance());
     }
   }
 
-  private static void withdrawMoney() {
-    System.out.println("\n-- Withdraw Money --");
+  static void withdrawMoney() {
+    stdout.println("\n-- Withdraw Money --");
     String accNumber = readNonEmptyString("Enter Account Number: ");
     BankAccount account = bank.findAccountByNumber(accNumber);
     if (account == null) {
-      System.out.println("Account not found.");
+      stdout.println("Account not found.");
       return;
     }
 
     double amount = readPositiveDouble("Enter amount to withdraw: ");
     if (account.withdraw(amount)) {
-      System.out.printf("Withdrawal successful. New balance: %.2f%n", account.getBalance());
+      stdout.printf("Withdrawal successful. New balance: %.2f%n", account.getBalance());
     }
   }
 
-  private static void transferMoney() {
-    System.out.println("\n-- Transfer Money --");
+  static void transferMoney() {
+    stdout.println("\n-- Transfer Money --");
     String fromNum = readNonEmptyString("Enter Source Account Number: ");
     BankAccount fromAccount = bank.findAccountByNumber(fromNum);
     if (fromAccount == null) {
-      System.out.println("Source account not found.");
+      stdout.println("Source account not found.");
       return;
     }
 
     String toNum = readNonEmptyString("Enter Target Account Number: ");
     BankAccount toAccount = bank.findAccountByNumber(toNum);
     if (toAccount == null) {
-      System.out.println("Target account not found.");
+      stdout.println("Target account not found.");
       return;
     }
 
     double amount = readPositiveDouble("Enter amount to transfer: ");
     if (fromAccount.transfer(toAccount, amount)) {
-      System.out.printf("Transfer successful. New source balance: %.2f%n", fromAccount.getBalance());
+      stdout.printf("Transfer successful. New source balance: %.2f%n", fromAccount.getBalance());
     }
   }
 
-  private static void searchAccount() {
-    System.out.println("\n-- Search Account --");
+  static void searchAccount() {
+    stdout.println("\n-- Search Account --");
     String accNumber = readNonEmptyString("Enter Account Number: ");
     BankAccount account = bank.findAccountByNumber(accNumber);
     if (account == null) {
-      System.out.println("Account not found.");
+      stdout.println("Account not found.");
       return;
     }
     account.displayDetails();
   }
 
-  private static void showTransactionHistory() {
-    System.out.println("\n-- Transaction History --");
+  static void showTransactionHistory() {
+    stdout.println("\n-- Transaction History --");
     String accNumber = readNonEmptyString("Enter Account Number: ");
     BankAccount account = bank.findAccountByNumber(accNumber);
     if (account == null) {
-      System.out.println("Account not found.");
+      stdout.println("Account not found.");
       return;
     }
     account.displayTransactionHistory();
   }
 
-  private static void showCustomerInfo() {
-    System.out.println("\n-- Customer Information --");
+  static void showCustomerInfo() {
+    stdout.println("\n-- Customer Information --");
     String customerId = readNonEmptyString("Enter Customer ID: ");
     Customer customer = bank.findCustomerById(customerId);
     if (customer == null) {
-      System.out.println("Customer not found.");
+      stdout.println("Customer not found.");
       return;
     }
     customer.displayInfo();
   }
 
   // Input validation helpers
-  private static String readNonEmptyString(String prompt) {
+  static String readNonEmptyString(String prompt) {
     while (true) {
-      System.out.print(prompt);
-      String input = scanner.nextLine().trim();
+      stdout.print(prompt);
+      String input = stdin.nextLine().trim();
       if (!input.isEmpty()) {
         return input;
       }
-      System.out.println("Input cannot be empty. Please try again.");
+      stdout.println("Input cannot be empty. Please try again.");
     }
   }
 
-  private static int readInt(String prompt) {
+  static int readInt(String prompt) {
     while (true) {
-      System.out.print(prompt);
-      String input = scanner.nextLine().trim();
+      stdout.print(prompt);
+      String input = stdin.nextLine().trim();
       try {
         return Integer.parseInt(input);
       } catch (NumberFormatException e) {
-        System.out.println("Please enter a valid whole number.");
+        stdout.println("Please enter a valid whole number.");
       }
     }
   }
 
-  private static double readPositiveDouble(String prompt) {
+  static double readPositiveDouble(String prompt) {
     while (true) {
       double value = readDouble(prompt);
       if (value > 0) {
         return value;
       }
-      System.out.println("Value must be greater than zero.");
+      stdout.println("Value must be greater than zero.");
     }
   }
 
-  private static double readNonNegativeDouble(String prompt) {
+  static double readNonNegativeDouble(String prompt) {
     while (true) {
       double value = readDouble(prompt);
       if (value >= 0) {
         return value;
       }
-      System.out.println("Value cannot be negative.");
+      stdout.println("Value cannot be negative.");
     }
   }
 
-  private static double readDouble(String prompt) {
+  static double readDouble(String prompt) {
     while (true) {
-      System.out.print(prompt);
-      String input = scanner.nextLine().trim();
+      stdout.print(prompt);
+      String input = stdin.nextLine().trim();
       try {
         return Double.parseDouble(input);
       } catch (NumberFormatException e) {
-        System.out.println("Please enter a valid number.");
+        stdout.println("Please enter a valid number.");
       }
     }
   }

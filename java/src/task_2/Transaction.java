@@ -8,7 +8,6 @@ public class Transaction {
   private double amount;
   private String date;
 
-  // Constructor that automatically sets the current date and time
   public Transaction(String type, double amount) {
     this.type = type;
     this.amount = amount;
@@ -16,27 +15,23 @@ public class Transaction {
     this.date = LocalDateTime.now().format(formatter);
   }
 
-  // Overloaded constructor that accepts a custom date
   public Transaction(String type, double amount, String date) {
     this.type = type;
     this.amount = amount;
     this.date = date;
   }
 
-  public String getType() {
-    return type;
+  String getType() {
+    return this.type;
+  }
+  double getAmount() {
+    return this.amount;
+  }
+  String getDate() {
+    return this.date;
   }
 
-  public double getAmount() {
-    return amount;
-  }
-
-  public String getDate() {
-    return date;
-  }
-
-  @Override
   public String toString() {
-    return String.format("[%s] %-22s Amount: %.2f", date, type, amount);
+    return String.format("[%s] %-22s Amount: %.2f", this.date, this.type, this.amount);
   }
 }

@@ -8,12 +8,10 @@ public abstract class BankAccount {
   private Customer owner;
   private ArrayList<Transaction> transactions;
 
-  // Constructor with default starting balance of 0.0
   public BankAccount(String accountNumber, Customer owner) {
     this(accountNumber, owner, 0.0);
   }
 
-  // Overloaded constructor with initial balance
   public BankAccount(String accountNumber, Customer owner, double initialBalance) {
     this.accountNumber = accountNumber;
     this.owner = owner;
@@ -25,44 +23,41 @@ public abstract class BankAccount {
     }
   }
 
-  public String getAccountNumber() {
-    return accountNumber;
+  String getAccountNumber() {
+    return this.accountNumber;
   }
 
-  public double getBalance() {
-    return balance;
+  double getBalance() {
+    return this.balance;
   }
 
-  public Customer getOwner() {
-    return owner;
+  Customer getOwner() {
+    return this.owner;
   }
 
-  public ArrayList<Transaction> getTransactions() {
-    return transactions;
+  ArrayList<Transaction> getTransactions() {
+    return this.transactions;
   }
 
-  // Protected so subclasses can safely update balance
   protected void setBalance(double balance) {
     this.balance = balance;
   }
 
   protected void addTransaction(String type, double amount) {
-    transactions.add(new Transaction(type, amount));
+    this.transactions.add(new Transaction(type, amount));
   }
 
-  // Method Overloading: deposit without note
   public boolean deposit(double amount) {
-    return deposit(amount, "Deposit");
+    return this.deposit(amount, "Deposit");
   }
 
-  // Method Overloading: deposit with custom note/type
   public boolean deposit(double amount, String note) {
     if (amount <= 0) {
       System.out.println("Deposit amount must be greater than zero.");
       return false;
     }
-    balance += amount;
-    addTransaction(note, amount);
+    this.balance += amount;
+    this.addTransaction(note, amount);
     return true;
   }
 
@@ -92,7 +87,6 @@ public abstract class BankAccount {
     return true;
   }
 
-  // Abstract methods to be implemented by subclasses
   public abstract String getAccountType();
 
   public abstract boolean canWithdraw(double amount);
@@ -101,19 +95,19 @@ public abstract class BankAccount {
 
   public void displayDetails() {
     System.out.println("--------------------------------");
-    System.out.println("Account Number : " + accountNumber);
+    System.out.println("Account Number : " + this.accountNumber);
     System.out.println("Account Type   : " + getAccountType());
-    System.out.println("Owner          : " + owner.getName() + " (ID: " + owner.getCustomerId() + ")");
-    System.out.printf("Balance        : %.2f%n", balance);
+    System.out.println("Owner          : " + this.owner.getName() + " (ID: " + this.owner.getCustomerId() + ")");
+    System.out.printf("Balance        : %.2f%n", this.balance);
   }
 
   public void displayTransactionHistory() {
-    System.out.println("\n--- Transaction History for Account " + accountNumber + " ---");
-    if (transactions.isEmpty()) {
+    System.out.println("\n--- Transaction History for Account " + this.accountNumber + " ---");
+    if (this.transactions.isEmpty()) {
       System.out.println("No transactions found for this account.");
       return;
     }
-    for (Transaction t : transactions) {
+    for (Transaction t : this.transactions) {
       System.out.println(t);
     }
   }

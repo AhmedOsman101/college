@@ -3,22 +3,20 @@ package task_2;
 public class CurrentAccount extends BankAccount {
   private double overdraftLimit;
 
-  // Constructor with default overdraft limit of 0.0
   public CurrentAccount(String accountNumber, Customer owner, double initialBalance) {
     this(accountNumber, owner, initialBalance, 0.0);
   }
 
-  // Overloaded constructor with custom overdraft limit
   public CurrentAccount(String accountNumber, Customer owner, double initialBalance, double overdraftLimit) {
     super(accountNumber, owner, initialBalance);
     this.overdraftLimit = overdraftLimit >= 0 ? overdraftLimit : 0.0;
   }
 
-  public double getOverdraftLimit() {
-    return overdraftLimit;
+  double getOverdraftLimit() {
+    return this.overdraftLimit;
   }
 
-  public void setOverdraftLimit(double overdraftLimit) {
+  void setOverdraftLimit(double overdraftLimit) {
     if (overdraftLimit >= 0) {
       this.overdraftLimit = overdraftLimit;
     }

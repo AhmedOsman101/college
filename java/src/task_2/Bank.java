@@ -7,12 +7,12 @@ public class Bank {
   private ArrayList<BankAccount> accounts;
 
   public Bank() {
-    customers = new ArrayList<>();
-    accounts = new ArrayList<>();
+    this.customers = new ArrayList<>();
+    this.accounts = new ArrayList<>();
   }
 
-  public Customer findCustomerById(String customerId) {
-    for (Customer c : customers) {
+  Customer findCustomerById(String customerId) {
+    for (Customer c : this.customers) {
       if (c.getCustomerId().equalsIgnoreCase(customerId)) {
         return c;
       }
@@ -20,8 +20,8 @@ public class Bank {
     return null;
   }
 
-  public BankAccount findAccountByNumber(String accountNumber) {
-    for (BankAccount a : accounts) {
+  BankAccount findAccountByNumber(String accountNumber) {
+    for (BankAccount a : this.accounts) {
       if (a.getAccountNumber().equalsIgnoreCase(accountNumber)) {
         return a;
       }
@@ -29,38 +29,38 @@ public class Bank {
     return null;
   }
 
-  public boolean addCustomer(Customer customer) {
+  boolean addCustomer(Customer customer) {
     if (customer == null || findCustomerById(customer.getCustomerId()) != null) {
       return false;
     }
-    customers.add(customer);
+    this.customers.add(customer);
     return true;
   }
 
-  public boolean addAccount(BankAccount account) {
+  boolean addAccount(BankAccount account) {
     if (account == null || findAccountByNumber(account.getAccountNumber()) != null) {
       return false;
     }
-    accounts.add(account);
+    this.accounts.add(account);
     account.getOwner().addAccount(account);
     return true;
   }
 
-  public void displayAllCustomers() {
-    if (customers.isEmpty()) {
+  void displayAllCustomers() {
+    if (this.customers.isEmpty()) {
       System.out.println("No customers registered yet.");
       return;
     }
-    for (Customer c : customers) {
+    for (Customer c : this.customers) {
       c.displayInfo();
     }
   }
 
-  public ArrayList<Customer> getCustomers() {
-    return customers;
+  ArrayList<Customer> getCustomers() {
+    return this.customers;
   }
 
-  public ArrayList<BankAccount> getAccounts() {
-    return accounts;
+  ArrayList<BankAccount> getAccounts() {
+    return this.accounts;
   }
 }

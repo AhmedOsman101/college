@@ -3,22 +3,20 @@ package task_2;
 public class SavingsAccount extends BankAccount {
   private double interestRate; // percentage, e.g., 5.0 for 5%
 
-  // Constructor with default interest rate
   public SavingsAccount(String accountNumber, Customer owner, double initialBalance) {
     this(accountNumber, owner, initialBalance, 5.0);
   }
 
-  // Overloaded constructor with custom interest rate
   public SavingsAccount(String accountNumber, Customer owner, double initialBalance, double interestRate) {
     super(accountNumber, owner, initialBalance);
     this.interestRate = interestRate >= 0 ? interestRate : 0.0;
   }
 
-  public double getInterestRate() {
-    return interestRate;
+  double getInterestRate() {
+    return this.interestRate;
   }
 
-  public void setInterestRate(double interestRate) {
+  void setInterestRate(double interestRate) {
     if (interestRate >= 0) {
       this.interestRate = interestRate;
     }

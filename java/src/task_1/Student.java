@@ -1,3 +1,5 @@
+package task_1;
+
 public class Student {
   // `static` counter shared across all Student instances
   static int totalStudents = 0;

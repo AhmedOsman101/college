@@ -1,3 +1,5 @@
+package task_1;
+
 public class University {
   private final String name; // `final`: name never changes
   private Student[] students; // Has-A relationship

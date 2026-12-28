@@ -1,3 +1,5 @@
+package task_1;
+
 import java.io.PrintStream;
 import java.util.Scanner;
 
